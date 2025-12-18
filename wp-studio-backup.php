@@ -3,7 +3,7 @@
  * Plugin Name: WP Studio Backup
  * Plugin URI: https://lookout.be
  * Description: Create WordPress Studio-compatible backup zip files that can be imported into WordPress Studio
- * Version: 1.1.0
+ * Version: 1.1.1
  * Author: Lookout
  * Author URI: https://lookout.be
  * License: GPL v2 or later
@@ -29,8 +29,8 @@ require_once WP_STUDIO_BACKUP_PLUGIN_DIR . 'includes/class-admin-page.php';
 // Initialize plugin
 add_action('plugins_loaded', 'wp_studio_backup_init');
 function wp_studio_backup_init() {
-    // Load text domain
-    load_plugin_textdomain('wp-studio-backup', false, dirname(plugin_basename(__FILE__)) . '/languages');
+    // Text domain is loaded automatically since WordPress 4.6+ from the languages folder
+    // based on the "Text Domain" and "Domain Path" headers in the plugin file
     
     // Initialize admin page
     if (is_admin()) {
